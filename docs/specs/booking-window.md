@@ -28,7 +28,8 @@ Gọi ngày hiện tại là `D`.
 |---|---|---|---|
 | 1 | Form đặt phòng có ngày `D` | Gửi đặt phòng | Lịch được tạo thành công. |
 | 2 | Form đặt phòng có ngày `D + 14 ngày` | Gửi đặt phòng | Lịch được tạo thành công. |
-| 3 | Form đặt phòng có ngày `D + 15 ngày` | Gửi đặt phòng | Máy chủ từ chối, không tạo lịch mới; lỗi ghi rõ ngày `D + 14 ngày` là ngày xa nhất còn đặt được. |
-| 4 | Form đặt phòng có ngày `D - 1 ngày` | Gửi đặt phòng | Máy chủ từ chối, không tạo lịch mới và giao diện báo ngày đặt đã qua. |
+| 3 | Form đặt phòng có ngày `D + 15 ngày` | Gửi đặt phòng | Máy chủ từ chối, không tạo lịch mới; giao diện báo ngày cụ thể `D + 14 ngày` là ngày xa nhất còn đặt được. |
+| 4 | Form đặt phòng có ngày `D - 1 ngày` | Gửi đặt phòng | Máy chủ từ chối, không tạo lịch mới; giao diện báo ngày đặt đã qua. |
 | 5 | Có sẵn một lịch đặt ngày `D + 15 ngày` từ trước | Tải danh sách lịch | Lịch cũ vẫn còn nguyên, không bị hủy. |
 | 6 | Có sẵn một lịch đặt ngày `D + 15 ngày` từ trước | Chỉ đổi giờ bắt đầu/kết thúc, không đổi ngày | Đổi giờ thành công; lịch vẫn giữ nguyên ngày và không bị hủy. |
+| 7 | Máy chủ nhận được yêu cầu `POST /api/bookings` với ngày `D + 15 ngày`, không qua kiểm tra giao diện | Gửi yêu cầu trực tiếp đến API | Máy chủ từ chối và không tạo lịch mới. |
